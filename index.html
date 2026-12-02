@@ -161,7 +161,20 @@ input[type=text]{font:inherit;width:100%;padding:9px 10px;border-radius:8px;bord
 
   var data={};        // "trip__fam" -> {state,note}
   var me=null;
-  var store=null;     // db collection or null
+  // Base de datos compartida (Supabase). La clave "publishable" es pública por diseño;
+  // lo que permite o no hacer la base lo definen las políticas RLS de la tabla.
+  var SB_URL="https://ynguejtjonghtknlmjur.supabase.co";
+  var SB_KEY="sb_publishable_MJeE__GKJ8YKVQB-OqMBlg_fWEh8a5Z";
+  var store=true;
+  var saving=0;
+  function sb(path,opts){
+    opts=opts||{};
+    opts.headers=Object.assign({apikey:SB_KEY,"Content-Type":"application/json"},opts.headers||{});
+    return fetch(SB_URL+"/rest/v1/"+path,opts).then(function(r){
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      return r.status===204?null:r.text().then(function(t){return t?JSON.parse(t):null});
+    });
+  }
   var localMode=false;
   var pendingRender=false;
   var YEAR=2027;
@@ -192,11 +205,15 @@ input[type=text]{font:inherit;width:100%;padding:9px 10px;border-radius:8px;bord
     var next={trip:trip,family:fam,state:cur.state||"",note:cur.note||"",updatedAt:Date.now()};
     for(var p in patch)next[p]=patch[p];
     data[k]=next; render();
+    lsSet("puffin-local",JSON.stringify(data));
     if(store){
-      store.doc(k).set(next).catch(function(){
-        showBanner("No se pudo guardar. Revisa que tengas permiso de edición en esta página.");
-      });
-    }else lsSet("puffin-local",JSON.stringify(data));
+      saving++;
+      sb("status?on_conflict=id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},
+        body:JSON.stringify([{id:k,trip:next.trip,family:next.family,state:next.state,note:next.note,updated_at:new Date().toISOString()}])})
+        .then(function(){showBanner("")})
+        .catch(function(){showBanner("No se pudo guardar el cambio. Revisa tu conexión e inténtalo otra vez.")})
+        .then(function(){saving--});
+    }
   }
 
   function showBanner(msg){
@@ -346,24 +363,26 @@ input[type=text]{font:inherit;width:100%;padding:9px 10px;border-radius:8px;bord
   renderChips();render();
 
   function goLocal(){
-    if(localMode)return;localMode=true;store=null;
+    if(localMode)return;localMode=true;
     try{data=JSON.parse(lsGet("puffin-local")||"{}")||{}}catch(e){data={}}
-    showBanner("Modo local: lo que marques aquí solo lo ves tú. Para compartirlo con las otras familias, abre el link original de la página.");
+    showBanner("Sin conexión con la base compartida: lo que marques ahora solo lo ves tú. Se reintenta solo.");
     render();
   }
 
-  var timer=setTimeout(goLocal,10000);
-  if(window.claude&&window.claude.use){
-    window.claude.use("db").then(function(db){
-      if(!db){clearTimeout(timer);goLocal();return}
-      store=db.collection("status");
-      store.onSnapshot(function(snap){
-        clearTimeout(timer);localMode=false;
-        var next={};
-        snap.docs.forEach(function(d){next[d.id]=d.data()});
-        data=next;render();
-      },function(){clearTimeout(timer);goLocal()});
-    }).catch(function(){clearTimeout(timer);goLocal()});
-  }else{clearTimeout(timer);goLocal()}
+  function load(){
+    if(saving>0)return;
+    sb("status?select=id,trip,family,state,note").then(function(rows){
+      if(saving>0)return;
+      var next={};
+      (rows||[]).forEach(function(r){next[r.id]={trip:r.trip,family:r.family,state:r.state,note:r.note}});
+      data=next;
+      if(localMode){localMode=false;showBanner("")}
+      render();
+    }).catch(function(){goLocal()});
+  }
+
+  load();
+  setInterval(load,6000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
 })();
 </script>
