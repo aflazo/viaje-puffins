@@ -1,0 +1,267 @@
+<title>Viajecitos Puffin</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: una tarjeta por viaje; arriba el detalle, abajo una cuadricula de 4 casillas, una por familia. */
+:root{
+  --bg:#eef1f5; --surface:#ffffff; --ink:#14213d; --muted:#5b6678; --line:#d9dfe8;
+  --accent:#e8590c; --accent-ink:#ffffff;
+  --st-int-bg:#dbeafe; --st-int-fg:#1d4ed8;
+  --st-buy-bg:#d1f2dc; --st-buy-fg:#146c2e;
+  --st-no-bg:#e5e7eb;  --st-no-fg:#4b5563;
+  --warn-bg:#fff4e5; --warn-fg:#8a4b00;
+  --font-d:"Space Grotesk","Inter",system-ui,sans-serif;
+  --font-b:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1626; --surface:#17223a; --ink:#e8edf6; --muted:#9aa7bd; --line:#2a3858;
+  --accent:#ff7a33; --accent-ink:#1a0d03;
+  --st-int-bg:#1e3a6e; --st-int-fg:#bcd4ff;
+  --st-buy-bg:#14472a; --st-buy-fg:#a8ebc0;
+  --st-no-bg:#2b3447;  --st-no-fg:#aab3c5;
+  --warn-bg:#3a2a10; --warn-fg:#ffd49a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1626; --surface:#17223a; --ink:#e8edf6; --muted:#9aa7bd; --line:#2a3858;
+  --accent:#ff7a33; --accent-ink:#1a0d03;
+  --st-int-bg:#1e3a6e; --st-int-fg:#bcd4ff;
+  --st-buy-bg:#14472a; --st-buy-fg:#a8ebc0;
+  --st-no-bg:#2b3447;  --st-no-fg:#aab3c5;
+  --warn-bg:#3a2a10; --warn-fg:#ffd49a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:15px;line-height:1.45;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1{font-family:var(--font-d);font-size:clamp(26px,5vw,36px);margin:0;letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0}
+.who{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.who b{font-family:var(--font-d)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px}
+.chip small{color:var(--muted);margin-left:6px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.chip[aria-pressed="true"] small{color:inherit;opacity:.85}
+.banner{background:var(--warn-bg);color:var(--warn-fg);border-radius:10px;padding:10px 12px;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)}
+.trips{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:860px){.trips{grid-template-columns:1fr 1fr}}
+.trip{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.trip h2{font-family:var(--font-d);font-size:22px;margin:0;letter-spacing:-.01em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.kids{background:var(--st-buy-bg);color:var(--st-buy-fg);border-color:transparent}
+.tag.adults{background:var(--st-no-bg);color:var(--st-no-fg);border-color:transparent}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px}
+.meta dt{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,1fr)}}
+.cell{border-radius:10px;padding:9px 8px;text-align:center;min-width:0;border:1.5px solid transparent;display:flex;flex-direction:column;gap:2px;align-items:center}
+.cell .fam{font-size:12px;font-weight:600;overflow-wrap:anywhere}
+.cell .st{font-size:13px;font-weight:600}
+.cell .st i{font-style:normal;margin-right:3px}
+.cell.int{background:var(--st-int-bg);color:var(--st-int-fg)}
+.cell.buy{background:var(--st-buy-bg);color:var(--st-buy-fg)}
+.cell.no{background:var(--st-no-bg);color:var(--st-no-fg)}
+.cell.no .st{text-decoration:line-through}
+.cell.none{border:1.5px dashed var(--line);color:var(--muted)}
+.cell.me{outline:2px solid var(--accent);outline-offset:1px}
+.cell .nt{font-size:11px;opacity:.9;font-weight:400;overflow-wrap:anywhere}
+.count{font-size:13px;color:var(--muted)}
+.mine{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.mine .lab{font-size:13px;color:var(--muted)}
+.mine .lab b{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 12px;min-height:40px}
+.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.ghost{border-color:transparent;color:var(--muted);background:transparent}
+input[type=text]{font:inherit;width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.empty{color:var(--muted);text-align:center;padding:24px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Viajecitos Puffin</h1>
+    <p class="sub">Cuatro familias, cuatro planes. Marca tu estado en cada viaje y mira de un vistazo quién va.</p>
+  </header>
+
+  <section class="who" aria-label="Elige tu familia">
+    <b>¿Qué familia eres?</b>
+    <div class="chips" id="chips"></div>
+    <div id="banner"></div>
+  </section>
+
+  <div class="legend" aria-label="Leyenda">
+    <span>○ Sin respuesta</span><span>● Me interesa</span><span>✓ Ya compré pasaje</span><span>✕ No podré ir</span>
+  </div>
+
+  <main class="trips" id="trips"><p class="empty">Cargando viajes…</p></main>
+</div>
+
+<script>
+(function(){
+  var FAMILIES=[
+    {id:"fernandez",name:"Fernández",who:"Alfonso y Julissa"},
+    {id:"manzur",name:"Manzur",who:"Jorge y Claudia"},
+    {id:"encomenderos",name:"Encomenderos",who:"Mario E. y Elisa"},
+    {id:"cabrera",name:"Cabrera",who:"Mario C. y Laura"}
+  ];
+  var STATES={
+    interested:{label:"Me interesa",short:"Interesado",icon:"●",cls:"int"},
+    bought:{label:"Ya compré pasaje",short:"Compró pasaje",icon:"✓",cls:"buy"},
+    no:{label:"No podré ir",short:"No podrá",icon:"✕",cls:"no"}
+  };
+  // Viajes mencionados en el chat. El sponsor es quien lo propuso primero.
+  var TRIPS=[
+    {id:"aruba",dest:"Aruba",sponsor:"Laura (Cabrera)",kids:true,
+     date:"Vie 23 – jue 29 jul 2027 (el vie 23 es feriado)",
+     highlight:"Vuelo directo desde Lima. Los Cabrera ya compraron. Alternativa descartada: 3–8 mayo.",
+     extra:"Tarifa de referencia mayo: US$400 básica / US$670 premium economy."},
+    {id:"oxapampa",dest:"Oxapampa",sponsor:"Alfonso (Fernández)",kids:true,
+     date:"Semana Santa 2027, o otra fecha por definir",
+     highlight:"Carrera 10k / trail con chelas artesanales después. Skatepark; se pueden llevar bicis y skates.",
+     extra:"Manejada de un día entero. Elisa y Laura no pueden en Semana Santa."},
+    {id:"tarma",dest:"Tarma y Huancayo",sponsor:"Alfonso (Fernández)",kids:true,
+     date:"Por definir: salida viernes de madrugada, regreso domingo tarde o lunes de madrugada",
+     highlight:"Campeonato de downhill en Tarma (se cruzó con el primer fin de semana propuesto). Ramen y trucha en la sierra central.",
+     extra:"8 h de manejada; Laura pide una parada en el camino."},
+    {id:"mendoza",dest:"Mendoza",sponsor:"Elisa (Encomenderos)",kids:false,
+     date:"Propuesta: fin de semana largo 5–7 jun 2027 (lun 7 es feriado)",
+     highlight:"Viaje de adultos. Falta vuelo directo: LATAM no tiene; preguntar por Jet Smart.",
+     extra:"Alfonso y Julissa: en su casa se complican los viajes sin hijos."}
+  ];
+
+  var data={};        // "trip__fam" -> {state,note}
+  var me=null;
+  var store=null;     // db collection or null
+  var localMode=false;
+  var pendingRender=false;
+
+  function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+  function h(tag,attrs,kids){
+    var e=document.createElement(tag);
+    if(attrs)for(var k in attrs){
+      if(k==="class")e.className=attrs[k];
+      else if(k==="text")e.textContent=attrs[k];
+      else if(k.indexOf("on")===0)e.addEventListener(k.slice(2),attrs[k]);
+      else e.setAttribute(k,attrs[k]);
+    }
+    (kids||[]).forEach(function(c){if(c)e.appendChild(typeof c==="string"?document.createTextNode(c):c)});
+    return e;
+  }
+
+  function key(t,f){return t+"__"+f}
+
+  function save(trip,fam,patch){
+    var k=key(trip,fam);
+    var cur=data[k]||{};
+    var next={trip:trip,family:fam,state:cur.state||"",note:cur.note||"",updatedAt:Date.now()};
+    for(var p in patch)next[p]=patch[p];
+    data[k]=next; render();
+    if(store){
+      store.doc(k).set(next).catch(function(){
+        showBanner("No se pudo guardar. Revisa que tengas permiso de edición en esta página.");
+      });
+    }else lsSet("puffin-local",JSON.stringify(data));
+  }
+
+  function showBanner(msg){
+    var b=document.getElementById("banner");b.textContent="";
+    if(msg)b.appendChild(h("div",{class:"banner",text:msg}));
+  }
+
+  function renderChips(){
+    var box=document.getElementById("chips");box.textContent="";
+    FAMILIES.forEach(function(f){
+      box.appendChild(h("button",{class:"chip",type:"button","aria-pressed":String(me===f.id),
+        onclick:function(){me=f.id;lsSet("puffin-me",f.id);renderChips();render()}},
+        [f.name,h("small",{text:f.who})]));
+    });
+  }
+
+  function render(){
+    var a=document.activeElement;
+    if(a&&a.tagName==="INPUT"&&document.getElementById("trips").contains(a)){pendingRender=true;return}
+    pendingRender=false;
+    var root=document.getElementById("trips");root.textContent="";
+    TRIPS.forEach(function(t){
+      var counts={interested:0,bought:0,no:0};
+      var cells=FAMILIES.map(function(f){
+        var d=data[key(t.id,f.id)]||{};
+        var s=STATES[d.state];
+        if(s)counts[d.state]++;
+        var cls="cell "+(s?s.cls:"none")+(f.id===me?" me":"");
+        return h("div",{class:cls},[
+          h("span",{class:"fam",text:f.name}),
+          h("span",{class:"st"},[h("i",{text:s?s.icon:"○","aria-hidden":"true"}),s?s.short:"Sin respuesta"]),
+          d.note?h("span",{class:"nt",text:d.note}):null
+        ]);
+      });
+      var mine=null;
+      if(me){
+        var fm=FAMILIES.filter(function(f){return f.id===me})[0];
+        var cur=data[key(t.id,me)]||{};
+        var btns=Object.keys(STATES).map(function(sk){
+          return h("button",{class:"btn",type:"button","aria-pressed":String(cur.state===sk),
+            onclick:function(){save(t.id,me,{state:cur.state===sk?"":sk})}},[STATES[sk].icon+" "+STATES[sk].label]);
+        });
+        var inp=h("input",{type:"text",id:"note-"+t.id,maxlength:"80",placeholder:"Nota para el grupo (opcional)","aria-label":"Nota de "+fm.name+" para "+t.dest});
+        inp.value=cur.note||"";
+        inp.addEventListener("change",function(){save(t.id,me,{note:inp.value.trim()})});
+        inp.addEventListener("blur",function(){if(pendingRender)render()});
+        mine=h("div",{class:"mine"},[
+          h("div",{class:"lab"},["Tu estado, familia ",h("b",{text:fm.name}),":"]),
+          h("div",{class:"btns"},btns),inp]);
+      }
+      var summary=[];
+      if(counts.bought)summary.push(counts.bought+" con pasaje");
+      if(counts.interested)summary.push(counts.interested+" interesadas");
+      if(counts.no)summary.push(counts.no+" no pueden");
+      root.appendChild(h("article",{class:"trip"},[
+        h("div",null,[
+          h("h2",{text:t.dest}),
+          h("div",{class:"tags"},[
+            h("span",{class:"tag "+(t.kids?"kids":"adults"),text:t.kids?"Con hijos":"Sin hijos"})
+          ])
+        ]),
+        h("dl",{class:"meta"},[
+          h("dt",{text:"Sponsor"}),h("dd",{text:t.sponsor}),
+          h("dt",{text:"Fecha"}),h("dd",{text:t.date}),
+          h("dt",{text:"Ojo"}),h("dd",{text:t.highlight}),
+          h("dt",{text:"Detalle"}),h("dd",{text:t.extra})
+        ]),
+        h("div",{class:"grid"},cells),
+        h("div",{class:"count",text:summary.length?summary.join(" · "):"Nadie ha respondido todavía"}),
+        mine
+      ]));
+    });
+  }
+
+  me=lsGet("puffin-me");
+  if(!FAMILIES.some(function(f){return f.id===me}))me=null;
+  renderChips();render();
+
+  function goLocal(){
+    if(localMode)return;localMode=true;store=null;
+    try{data=JSON.parse(lsGet("puffin-local")||"{}")||{}}catch(e){data={}}
+    showBanner("Modo local: lo que marques aquí solo lo ves tú. Para compartirlo con las otras familias, abre el link original de la página.");
+    render();
+  }
+
+  var timer=setTimeout(goLocal,10000);
+  if(window.claude&&window.claude.use){
+    window.claude.use("db").then(function(db){
+      if(!db){clearTimeout(timer);goLocal();return}
+      store=db.collection("status");
+      store.onSnapshot(function(snap){
+        clearTimeout(timer);localMode=false;
+        var next={};
+        snap.docs.forEach(function(d){next[d.id]=d.data()});
+        data=next;render();
+      },function(){clearTimeout(timer);goLocal()});
+    }).catch(function(){clearTimeout(timer);goLocal()});
+  }else{clearTimeout(timer);goLocal()}
+})();
+</script>
