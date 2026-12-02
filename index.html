@@ -8,7 +8,7 @@
   --accent:#e8590c; --accent-ink:#ffffff;
   --st-int-bg:#dbeafe; --st-int-fg:#1d4ed8;
   --st-buy-bg:#d1f2dc; --st-buy-fg:#146c2e;
-  --st-no-bg:#e5e7eb;  --st-no-fg:#4b5563;
+  --st-no-bg:#fde2e2; --st-no-fg:#b42318;
   --warn-bg:#fff4e5; --warn-fg:#8a4b00;
   --font-d:"Space Grotesk","Inter",system-ui,sans-serif;
   --font-b:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -18,14 +18,14 @@
   --accent:#ff7a33; --accent-ink:#1a0d03;
   --st-int-bg:#1e3a6e; --st-int-fg:#bcd4ff;
   --st-buy-bg:#14472a; --st-buy-fg:#a8ebc0;
-  --st-no-bg:#2b3447;  --st-no-fg:#aab3c5;
+  --st-no-bg:#5a1f24; --st-no-fg:#ffb4b4;
   --warn-bg:#3a2a10; --warn-fg:#ffd49a; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0e1626; --surface:#17223a; --ink:#e8edf6; --muted:#9aa7bd; --line:#2a3858;
   --accent:#ff7a33; --accent-ink:#1a0d03;
   --st-int-bg:#1e3a6e; --st-int-fg:#bcd4ff;
   --st-buy-bg:#14472a; --st-buy-fg:#a8ebc0;
-  --st-no-bg:#2b3447;  --st-no-fg:#aab3c5;
+  --st-no-bg:#5a1f24; --st-no-fg:#ffb4b4;
   --warn-bg:#3a2a10; --warn-fg:#ffd49a; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:15px;line-height:1.45;
@@ -49,7 +49,7 @@ h1{font-family:var(--font-d);font-size:clamp(26px,5vw,36px);margin:0;letter-spac
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .tag.kids{background:var(--st-buy-bg);color:var(--st-buy-fg);border-color:transparent}
-.tag.adults{background:var(--st-no-bg);color:var(--st-no-fg);border-color:transparent}
+.tag.adults{background:var(--bg);color:var(--muted)}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px}
 .meta dt{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
 .meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
@@ -77,6 +77,32 @@ h1{font-family:var(--font-d);font-size:clamp(26px,5vw,36px);margin:0;letter-spac
 input[type=text]{font:inherit;width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .empty{color:var(--muted);text-align:center;padding:24px}
+.tabs{display:flex;gap:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px dashed var(--line)}
+.sw.int,.dot.int,.pill.int{background:var(--st-int-bg);color:var(--st-int-fg);border:1px solid transparent}
+.sw.buy,.dot.buy,.pill.buy{background:var(--st-buy-bg);color:var(--st-buy-fg);border:1px solid transparent}
+.sw.no,.dot.no,.pill.no{background:var(--st-no-bg);color:var(--st-no-fg);border:1px solid transparent}
+.cal{display:flex;flex-direction:column;gap:14px}
+.months{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.mbtn{white-space:nowrap;padding:7px 10px;min-height:36px}
+.calbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.calbox h2{font-family:var(--font-d);margin:0;font-size:22px}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{font-size:12px;color:var(--muted);text-align:center}
+.day{min-height:64px;border:1px solid var(--line);border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.day.out{border-color:transparent}
+.day.on{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.dn{font-size:12px;color:var(--muted)}
+.tchip{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tn{font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dots{display:flex;gap:2px}
+.dot{width:16px;height:16px;border-radius:4px;font-size:10px;font-weight:700;display:grid;place-items:center;border:1px dashed var(--line);color:var(--muted)}
+.crow{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.crow .cd{font-size:13px;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;border:1px dashed var(--line);color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);margin:0}
+@media(max-width:600px){.tn{display:none}.dot{width:8px;height:8px;font-size:0;border-radius:2px}.day{min-height:44px;padding:3px}}
 </style>
 
 <div class="wrap">
@@ -92,9 +118,10 @@ input[type=text]{font:inherit;width:100%;padding:9px 10px;border-radius:8px;bord
   </section>
 
   <div class="legend" aria-label="Leyenda">
-    <span>○ Sin respuesta</span><span>● Me interesa</span><span>✓ Ya compré pasaje</span><span>✕ No podré ir</span>
+    <span><i class="sw"></i>Sin respuesta</span><span><i class="sw int"></i>Interesada</span><span><i class="sw buy"></i>Compró pasaje o confirmó</span><span><i class="sw no"></i>No puede ir</span>
   </div>
 
+  <div class="tabs" id="tabs"></div>
   <main class="trips" id="trips"><p class="empty">Cargando viajes…</p></main>
 </div>
 
@@ -109,15 +136,16 @@ input[type=text]{font:inherit;width:100%;padding:9px 10px;border-radius:8px;bord
   var STATES={
     interested:{label:"Me interesa",short:"Interesado",icon:"●",cls:"int"},
     bought:{label:"Ya compré pasaje",short:"Compró pasaje",icon:"✓",cls:"buy"},
+    confirmed:{label:"Confirmo asistencia",short:"Confirmado",icon:"✓",cls:"buy"},
     no:{label:"No podré ir",short:"No podrá",icon:"✕",cls:"no"}
   };
   // Viajes mencionados en el chat. El sponsor es quien lo propuso primero.
   var TRIPS=[
-    {id:"aruba",dest:"Aruba",sponsor:"Laura (Cabrera)",kids:true,
+    {id:"aruba",dest:"Aruba",sponsor:"Laura (Cabrera)",kids:true,start:"2027-07-23",end:"2027-07-29",
      date:"Vie 23 – jue 29 jul 2027 (el vie 23 es feriado)",
      highlight:"Vuelo directo desde Lima. Los Cabrera ya compraron. Alternativa descartada: 3–8 mayo.",
      extra:"Tarifa de referencia mayo: US$400 básica / US$670 premium economy."},
-    {id:"oxapampa",dest:"Oxapampa",sponsor:"Alfonso (Fernández)",kids:true,
+    {id:"oxapampa",dest:"Oxapampa",sponsor:"Alfonso (Fernández)",kids:true,start:"2027-03-25",end:"2027-03-28",
      date:"Semana Santa 2027, o otra fecha por definir",
      highlight:"Carrera 10k / trail con chelas artesanales después. Skatepark; se pueden llevar bicis y skates.",
      extra:"Manejada de un día entero. Elisa y Laura no pueden en Semana Santa."},
@@ -125,7 +153,7 @@ input[type=text]{font:inherit;width:100%;padding:9px 10px;border-radius:8px;bord
      date:"Por definir: salida viernes de madrugada, regreso domingo tarde o lunes de madrugada",
      highlight:"Campeonato de downhill en Tarma (se cruzó con el primer fin de semana propuesto). Ramen y trucha en la sierra central.",
      extra:"8 h de manejada; Laura pide una parada en el camino."},
-    {id:"mendoza",dest:"Mendoza",sponsor:"Elisa (Encomenderos)",kids:false,
+    {id:"mendoza",dest:"Mendoza",sponsor:"Elisa (Encomenderos)",kids:false,start:"2027-06-05",end:"2027-06-07",
      date:"Propuesta: fin de semana largo 5–7 jun 2027 (lun 7 es feriado)",
      highlight:"Viaje de adultos. Falta vuelo directo: LATAM no tiene; preguntar por Jet Smart.",
      extra:"Alfonso y Julissa: en su casa se complican los viajes sin hijos."}
@@ -136,6 +164,10 @@ input[type=text]{font:inherit;width:100%;padding:9px 10px;border-radius:8px;bord
   var store=null;     // db collection or null
   var localMode=false;
   var pendingRender=false;
+  var YEAR=2027;
+  var MONTHS=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+  var view=lsGet("puffin-view")==="cal"?"cal":"cards";
+  var calM=null;
 
   function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -186,8 +218,11 @@ input[type=text]{font:inherit;width:100%;padding:9px 10px;border-radius:8px;bord
     if(a&&a.tagName==="INPUT"&&document.getElementById("trips").contains(a)){pendingRender=true;return}
     pendingRender=false;
     var root=document.getElementById("trips");root.textContent="";
+    root.className=view==="cal"?"cal":"trips";
+    renderTabs();
+    if(view==="cal"){renderCal(root);return}
     TRIPS.forEach(function(t){
-      var counts={interested:0,bought:0,no:0};
+      var counts={interested:0,bought:0,confirmed:0,no:0};
       var cells=FAMILIES.map(function(f){
         var d=data[key(t.id,f.id)]||{};
         var s=STATES[d.state];
@@ -217,6 +252,7 @@ input[type=text]{font:inherit;width:100%;padding:9px 10px;border-radius:8px;bord
       }
       var summary=[];
       if(counts.bought)summary.push(counts.bought+" con pasaje");
+      if(counts.confirmed)summary.push(counts.confirmed+" confirmadas");
       if(counts.interested)summary.push(counts.interested+" interesadas");
       if(counts.no)summary.push(counts.no+" no pueden");
       root.appendChild(h("article",{class:"trip"},[
@@ -237,6 +273,72 @@ input[type=text]{font:inherit;width:100%;padding:9px 10px;border-radius:8px;bord
         mine
       ]));
     });
+  }
+
+  function pd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+  function dots(t){
+    return h("span",{class:"dots"},FAMILIES.map(function(f){
+      var s=STATES[(data[key(t.id,f.id)]||{}).state];
+      return h("span",{class:"dot "+(s?s.cls:"none"),title:f.name+": "+(s?s.short:"Sin respuesta"),text:f.name[0]});
+    }));
+  }
+  function pills(t){
+    return h("div",{class:"pills"},FAMILIES.map(function(f){
+      var s=STATES[(data[key(t.id,f.id)]||{}).state];
+      return h("span",{class:"pill "+(s?s.cls:"none"),text:f.name+" · "+(s?s.short:"Sin respuesta")});
+    }));
+  }
+  function tripRow(t){
+    return h("div",{class:"crow"},[
+      h("div",null,[h("b",{text:t.dest+" "}),h("span",{class:"tag "+(t.kids?"kids":"adults"),text:t.kids?"Con hijos":"Sin hijos"}),h("div",{class:"cd",text:t.date})]),
+      pills(t)]);
+  }
+  function renderTabs(){
+    var box=document.getElementById("tabs");box.textContent="";
+    [["cards","Tarjetas"],["cal","Calendario"]].forEach(function(v){
+      box.appendChild(h("button",{class:"btn",type:"button","aria-pressed":String(view===v[0]),
+        onclick:function(){view=v[0];lsSet("puffin-view",view);render()}},[v[1]]));
+    });
+  }
+  function overlaps(t,m){
+    var s=pd(t.start),e=pd(t.end);
+    return (s.getFullYear()===YEAR&&s.getMonth()<=m&&(e.getFullYear()>YEAR||e.getMonth()>=m));
+  }
+  function renderCal(root){
+    var dated=TRIPS.filter(function(t){return t.start});
+    if(calM===null){calM=pd(dated.map(function(t){return t.start}).sort()[0]).getMonth()}
+    var mb=h("div",{class:"months"});
+    MONTHS.forEach(function(name,i){
+      var has=dated.some(function(t){return overlaps(t,i)});
+      mb.appendChild(h("button",{class:"btn mbtn",type:"button","aria-pressed":String(calM===i),
+        onclick:function(){calM=i;render()}},[name.slice(0,3)+(has?" •":"")]));
+    });
+    var first=new Date(YEAR,calM,1),off=(first.getDay()+6)%7,nd=new Date(YEAR,calM+1,0).getDate();
+    var total=Math.ceil((off+nd)/7)*7;
+    var grid=h("div",{class:"calgrid"});
+    ["L","M","M","J","V","S","D"].forEach(function(d){grid.appendChild(h("div",{class:"dow",text:d}))});
+    for(var i=0;i<total;i++){
+      var dn=i-off+1;
+      if(dn<1||dn>nd){grid.appendChild(h("div",{class:"day out"}));continue}
+      var date=new Date(YEAR,calM,dn);
+      var act=dated.filter(function(t){return pd(t.start)<=date&&date<=pd(t.end)});
+      var kids=[h("span",{class:"dn",text:String(dn)})];
+      act.forEach(function(t){kids.push(h("div",{class:"tchip",title:t.dest},[h("span",{class:"tn",text:t.dest}),dots(t)]))});
+      grid.appendChild(h("div",{class:"day"+(act.length?" on":"")},kids));
+    }
+    var inMonth=dated.filter(function(t){return overlaps(t,calM)});
+    var box=h("section",{class:"calbox"},[h("h2",{text:MONTHS[calM]+" "+YEAR}),grid]);
+    if(inMonth.length)inMonth.forEach(function(t){box.appendChild(tripRow(t))});
+    else box.appendChild(h("p",{class:"hint",text:"Ningún viaje con fecha este mes."}));
+    root.appendChild(h("div",{class:"months-wrap"},[mb]));
+    root.appendChild(box);
+    var undated=TRIPS.filter(function(t){return !t.start});
+    if(undated.length){
+      var ub=h("section",{class:"calbox"},[h("h2",{text:"Sin fecha definida"})]);
+      undated.forEach(function(t){ub.appendChild(tripRow(t))});
+      root.appendChild(ub);
+    }
+    root.appendChild(h("p",{class:"hint",text:"Los cuadros F, M, E y C son Fernández, Manzur, Encomenderos y Cabrera. Para cambiar tu estado, usa la vista Tarjetas."}));
   }
 
   me=lsGet("puffin-me");
